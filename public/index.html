@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Rafa y David · Estás en la lista</title>
+    <link rel="stylesheet" href="flash.css" />
+    <script defer src="flash.js"></script>
+  </head>
+  <body class="index">
+    <header>
+      <a class="brand" href="./">Rafa <em>&</em> David</a>
+      <nav>
+        <a href="./#trabajos0">Trabajos</a><a href="nosotros.html">Nosotros</a
+        ><a href="contacto.html">Contacto</a>
+      </nav>
+    </header>
+    <main>
+      <section id="home">
+        <div class="intro">
+          <small>Dupla creativa · Buenos Aires</small>
+          <h1>PORTFOLIO </em> CREATIVO</h1>
+        </div>
+        <button id="env" onclick="openIt()" aria-label="Abrir invitación">
+          <i></i
+          ><b class="seal"
+            ><img src="sello.png" alt="" /><img src="sello.png" alt="" /></b
+          ><span>Para vos, de Rafa y David</span>
+        </button>
+        <button class="action" onclick="openIt()">Abrir invitación ↗</button>
+      </section>
+      <section id="letter" hidden>
+        <article>
+          <b class="seal"
+            ><img
+              src="sello.png"
+              alt="Rafa y David con gorritos de cumpleaños" /><img
+              src="sello.png"
+              alt=""
+          /></b>
+          <h2>¡Te invitamos a nuestra fiesta!</h2>
+          <p>
+            Una dupla que cumple años el mismo día y, como cualquier excusa es
+            buena para festejar, decidió hacer de su portfolio un cumpleañito.
+          </p>
+          <p>
+            Si apareciste acá, sos parte de la lista de invitados. Así que
+            agarrá algo para tomar, que no te dé vergüenza
+            probar la torta
+            y disfrutá.
+          </p>
+          <p>
+            <button class="joke" onclick="taste(this)">
+              ¡Esperamos que la pases tan bien como nosotros cuando creamos
+              estas ideas!
+            </button>
+          </p>
+          <p>
+            No hace falta traer regalo, con tu feedback ya es suficiente.
+            Aunque, bueno, una propuesta laboral nunca viene mal…
+          </p>
+          <button class="action" onclick="show('party')">
+            comienza la fiesta
+          </button>
+        </article>
+        <button onclick="show('home')">← Cerrar carta</button>
+      </section>
+      <section id="party" hidden>
+        <button id="toy" aria-label="Romper la piñata" onclick="burst()">
+          <span class="backup"><img src="burro.webp" alt="" /></span>
+        </button>
+        <p>
+          De una piñata puede salir cualquier cosa, y esta no es la excepción.
+          Adentro vas a encontrar un popurrí de ideas, campañas y proyectos que
+          fuimos juntando para esta ocasión.
+        </p>
+        <button class="action" onclick="burst()">¡Rompé la piñata!</button>
+      </section>
+      <section id="gallery" hidden>
+        <div id="bits" aria-hidden="true"></div>
+        <h1>Nuestros <em>trabajos</em></h1>
+        <p>
+          ¡Ojalá encuentres algo que te guste antes de que se acaben los
+          caramelos!
+        </p>
+        <div
+          id="ring"
+          role="group"
+          aria-label="Campañas"
+          aria-describedby="hint"
+        ></div>
+        <div class="controls">
+          <button aria-label="Anterior" onclick="step(-1)">←</button
+          ><span aria-live="polite" id="count"></span
+          ><button aria-label="Siguiente" onclick="step(1)">→</button>
+        </div>
+        <p id="hint">
+          <span
+            >Usá las flechas o la rueda del mouse. Hacé clic en la portada para
+            abrirla.</span
+          ><span
+            >Deslizá para cambiar de campaña. Tocá la portada para
+            abrirla.</span
+          >
+        </p>
+        <div class="links">
+          <button onclick="show('party')">↻ Repetir piñata</button
+          ><a href="nosotros.html">Conocé a la dupla →</a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
