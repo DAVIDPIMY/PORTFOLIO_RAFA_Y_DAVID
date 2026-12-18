@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="es">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Now Fully Connected — Rafa y David</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #fff;
+      color: #112bbb;
+      font:
+        16px Arial,
+        sans-serif;
+    }
+    header,
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 4vw;
+      gap: 15px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      background: #fff;
+      z-index: 2;
+      border-bottom: 1px solid #0001;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+    b {
+      font: bold italic 24px Georgia;
+      letter-spacing: -1px;
+    }
+    main {
+      width: min(94%, 1120px);
+      margin: 4vh auto;
+      text-align: center;
+    }
+    h1 {
+      font: italic clamp(46px, 8vw, 116px) / 0.98 Georgia;
+      letter-spacing: -0.025em;
+      margin: 20px auto 5vh;
+      text-wrap: balance;
+    }
+    small {
+      font: 12px Arial;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    img,
+    video {
+      display: block;
+      width: 100%;
+    }
+    main a[href$=".webp"] {
+      display: block;
+      cursor: zoom-in;
+    }
+    .pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    footer {
+      background: #112bbb;
+      color: white;
+      flex-wrap: wrap;
+    }
+    footer a:last-child {
+      font: italic clamp(25px, 4vw, 60px) Georgia;
+    }
+    dialog {
+      padding: 0;
+      border: none;
+      background: none;
+      max-width: 100%;
+      max-height: 100dvh;
+      overflow: auto;
+    }
+    dialog::backdrop {
+      background: #101010ee;
+    }
+    button {
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      border: none;
+      border-radius: 30px;
+      background: white;
+      padding: 14px;
+      cursor: pointer;
+    }
+    dialog img {
+      width: auto;
+      max-width: none;
+      min-width: 60vw;
+    }
+    p {
+      line-height: 1.6;
+      margin: 40px 0;
+    }
+    @media (max-width: 650px) {
+      .pair {
+        display: block;
+      }
+      header {
+        font-size: 14px;
+      }
+      main {
+        width: 100%;
+      }
+      h1,
+      p {
+        padding: 0 12px;
+      }
+    }
+    main > small {
+      display: block;
+      margin-bottom: 22px;
+    }
+    main {
+      --gap: clamp(6px, 1vw, 14px);
+    }
+    .pair {
+      gap: var(--gap);
+      margin-block: var(--gap);
+    }
+    .board {
+      grid-template-columns: 1.7555fr 1fr;
+    }
+    .pair a {
+      min-width: 0;
+    }
+    figure {
+      margin: clamp(18px, 3vw, 38px) 0;
+    }
+    iframe {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16/9;
+      border: 0;
+      background: #111;
+    }
+    figcaption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 10px;
+      font-size: 14px;
+    }
+    figcaption a {
+      padding: 14px 0;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    @media (max-width: 650px) {
+      .pair > * + * {
+        margin-top: var(--gap);
+      }
+    }
+    .trio {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--gap);
+      margin-block: var(--gap);
+    }
+    .trio img {
+      height: 100%;
+      object-fit: contain;
+    }
+    .trio a {
+      min-width: 0;
+    }
+    dialog img {
+      min-width: 0;
+      max-width: 100vw;
+      max-height: 95dvh;
+      object-fit: contain;
+    }
+    dialog button {
+      z-index: 1;
+    }
+    header b {
+      letter-spacing: 0;
+    }
+    @media (max-width: 650px) {
+      .trio {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .trio a:last-child {
+        grid-column: 1/-1;
+      }
+      header {
+        gap: 6px;
+      }
+      header b {
+        font-size: 19px;
+      }
+    }
+    main {
+      --gap: 0px;
+      margin-bottom: 0;
+    }
+    figure,
+    .pair,
+    .trio {
+      margin: 0;
+      gap: 0;
+    }
+    main video,
+    main img,
+    main iframe {
+      display: block;
+      vertical-align: top;
+    }
+    main aside {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 36px 12px 20px;
+      gap: 8px;
+    }
+    aside a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font: 14px Arial;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    .partyLink {
+      background: #a51027;
+      color: #fff9ec;
+      padding: 7px 22px 7px 14px;
+      border-radius: 40px;
+      gap: 10px;
+      text-decoration: none;
+      font: bold 16px Arial;
+    }
+    .partyLink img {
+      width: 27px;
+      height: 38px;
+      object-fit: contain;
+      rotate: -12deg;
+      transition: rotate 0.25s;
+    }
+    .partyLink:hover img {
+      rotate: 14deg;
+    }
+    header a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+    }
+    header {
+      padding-block: 8px;
+    }
+    footer a:last-child {
+      font-size: 18px;
+    }
+    @media (max-width: 480px) {
+      header {
+        gap: 4px;
+        font-size: 13px;
+      }
+      header b {
+        font-size: 18px;
+      }
+      .partyLink {
+        font-size: 14px;
+      }
+      footer {
+        justify-content: center;
+        gap: 15px;
+        font-size: 14px;
+      }
+      footer small {
+        font-size: 10px;
+      }
+    }
+  </style>
+  <header>
+    <a href="index.html#trabajos0">← Trabajos</a
+    ><a href="index.html"><b>Rafa & David</b></a
+    ><a href="contacto.html">Contacto</a>
+  </header>
+  <main>
+    <small>Visa · Shortlist Effie College 2026</small
+    ><a
+      href="01.webp"
+      aria-label="Ampliar imagen. Presentación de Now Fully Connected"
+      ><img src="01.webp" alt="Presentación de Now Fully Connected"
+    /></a>
+    <figure>
+      <iframe
+        title="Videocaso Visa"
+        src="https://player.vimeo.com/video/1252251828?app_id=122963"
+        allow="fullscreen; picture-in-picture; encrypted-media"
+        allowfullscreen
+        referrerpolicy="strict-origin-when-cross-origin"
+      ></iframe>
+    </figure>
+    <video
+      playsinline
+      muted
+      loop
+      controls
+      preload="metadata"
+      aria-label="Secuencia gráfica de la campaña NFC"
+      src="02.mp4"
+    ></video
+    ><a href="03.webp" aria-label="Ampliar imagen. Afiches en la vía pública"
+      ><img src="03.webp" alt="Afiches en la vía pública" /></a
+    ><video
+      playsinline
+      muted
+      loop
+      controls
+      preload="metadata"
+      aria-label="Serie de piezas Visa"
+      src="04.mp4"
+    ></video>
+    <div class="trio">
+      <a
+        href="05.webp"
+        aria-label="Ampliar imagen. Retrato con flores amarillas"
+        ><img src="05.webp" alt="Retrato con flores amarillas" /></a
+      ><a
+        href="06.webp"
+        aria-label="Ampliar imagen. Retrato con flores violetas"
+        ><img src="06.webp" alt="Retrato con flores violetas" /></a
+      ><a
+        href="x1.webp"
+        aria-label="Ampliar imagen. Retrato de la serie Visa 3 de 9"
+        ><img
+          loading="lazy"
+          src="x1.webp"
+          alt="Retrato de la serie Visa 3 de 9" /></a
+      ><a
+        href="x2.webp"
+        aria-label="Ampliar imagen. Retrato de la serie Visa 4 de 9"
+        ><img
+          loading="lazy"
+          src="x2.webp"
+          alt="Retrato de la serie Visa 4 de 9" /></a
+      ><a
+        href="x3.webp"
+        aria-label="Ampliar imagen. Retrato de la serie Visa 5 de 9"
+        ><img
+          loading="lazy"
+          src="x3.webp"
+          alt="Retrato de la serie Visa 5 de 9" /></a
+      ><a
+        href="x4.webp"
+        aria-label="Ampliar imagen. Retrato de la serie Visa 6 de 9"
+        ><img
+          loading="lazy"
+          src="x4.webp"
+          alt="Retrato de la serie Visa 6 de 9" /></a
+      ><a
+        href="x5.webp"
+        aria-label="Ampliar imagen. Retrato de la serie Visa 7 de 9"
+        ><img
+          loading="lazy"
+          src="x5.webp"
+          alt="Retrato de la serie Visa 7 de 9" /></a
+      ><a
+        href="x6.webp"
+        aria-label="Ampliar imagen. Retrato de la serie Visa 8 de 9"
+        ><img
+          loading="lazy"
+          src="x6.webp"
+          alt="Retrato de la serie Visa 8 de 9" /></a
+      ><a
+        href="x7.webp"
+        aria-label="Ampliar imagen. Retrato de la serie Visa 9 de 9"
+        ><img
+          loading="lazy"
+          src="x7.webp"
+          alt="Retrato de la serie Visa 9 de 9"
+      /></a>
+    </div>
+    <a
+      href="x8.webp"
+      aria-label="Ampliar imagen. Pago sin contacto desde el celular"
+      ><img
+        loading="lazy"
+        src="x8.webp"
+        alt="Pago sin contacto desde el celular" /></a
+    ><video
+      playsinline
+      muted
+      loop
+      controls
+      preload="metadata"
+      aria-label="Cierre animado de campaña"
+      src="x9.mp4"
+    ></video>
+    <aside>
+      <a class="partyLink" href="contacto.html"
+        ><img src="gorro.webp" alt="" />¿Armamos la próxima fiesta? →</a
+      ><a href="https://vimeo.com/1252251828" rel="noopener" target="_blank"
+        >Abrir videocaso en Vimeo ↗</a
+      >
+    </aside>
+  </main>
+  <footer>
+    <a href="index.html#trabajos0">← Volver a la galería</a
+    ><a href="macro.html"><small>Siguiente campaña</small> →</a>
+  </footer>
+  <dialog><button>Cerrar ×</button><img alt="" /></dialog>
+  <script>
+    const modal = document.querySelector("dialog"),
+      big = modal.querySelector("img");
+    document.querySelectorAll('main a[href$=".webp"]').forEach(
+      (a) =>
+        (a.onclick = (e) => {
+          e.preventDefault();
+          big.src = a.href;
+          big.alt = a.firstElementChild.alt;
+          modal.showModal();
+          modal.scrollTo(0, 0);
+        }),
+    );
+    modal.onclick = () => modal.close();
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const observer = new IntersectionObserver((items) =>
+        items.forEach((item) => {
+          if (item.isIntersecting) item.target.play().catch(() => {});
+          else item.target.pause();
+        }),
+      );
+      document.querySelectorAll("video").forEach((v) => observer.observe(v));
+    }
+  </script>
+</html>

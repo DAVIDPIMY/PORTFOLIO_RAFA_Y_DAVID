@@ -1,0 +1,12 @@
+Versión estática. Subí todo el contenido de esta carpeta a la raíz del hosting, con index.html en el primer nivel. Usá HTTPS. Para probarla localmente abrí la carpeta con Live Server en VS Code. Abrir el archivo con doble clic puede impedir la carga de la piñata 3D. Vimeo necesita internet.
+En esta versión el botón de regalo abre el correo para escribirles a ambos. Para el muro compartido usá la versión completa con servidor.
+
+## Editar con Rafa o con otra IA
+Los archivos están en public en la versión completa y en la raíz en la simple.
+- index.html contiene el sobre, la carta, la piñata y la galería.
+- flash.css controla el diseño y la adaptación móvil. flash.js controla navegación y orden. pinata.js contiene el modelo 3D.
+- nosotros.html contiene biografías y premios. contacto.html contiene enlaces individuales.
+- visa.html, macro.html y hsbc.html tienen sus propios estilos. Las portadas son 00.webp, 10.webp y 20.webp.
+- Para cambiar una imagen conservá nombre, formato y proporciones. Para cambiar un video actualizá el ID de Vimeo en el reproductor y el enlace.
+- Para agregar una campaña pedile a la IA que amplíe projects y pages en flash.js, adapte los cálculos y validaciones que suponen tres campañas, cree la página y actualice los enlaces de siguiente campaña.
+Adjuntá el ZIP o los archivos relevantes a la IA. Pedile que respete las rutas relativas y los textos aprobados. Guardá versiones en GitHub y probá las modificaciones en celular y computadora. La web externa y la de ChatGPT no se sincronizan.
