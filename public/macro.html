@@ -55,8 +55,7 @@
       text-transform: uppercase;
       letter-spacing: 0.08em;
     }
-    img,
-    video {
+    img {
       display: block;
       width: 100%;
     }
@@ -204,6 +203,9 @@
         font-size: 19px;
       }
     }
+    .gif-trio {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
     main {
       --gap: 0px;
       margin-bottom: 0;
@@ -214,7 +216,6 @@
       margin: 0;
       gap: 0;
     }
-    main video,
     main img,
     main iframe {
       display: block;
@@ -307,35 +308,19 @@
         referrerpolicy="strict-origin-when-cross-origin"
       ></iframe>
     </figure>
-    <div class="pair">
-      <video
-        playsinline
-        muted
-        loop
-        controls
-        preload="metadata"
-        aria-label="Intervención en la calle"
-        src="12.mp4"
-      ></video
-      ><video
-        playsinline
-        muted
-        loop
-        controls
-        preload="metadata"
-        aria-label="Vista del estadio"
-        src="13.mp4"
-      ></video>
+    <div class="trio gif-trio">
+      <img
+        src="12.gif"
+        alt="Intervención en la calle"
+      /><img
+        src="13.gif"
+        alt="Vista del estadio"
+      />
+      <img
+        src="14.gif"
+        alt="Activación en el evento"
+      />
     </div>
-    <video
-      playsinline
-      muted
-      loop
-      controls
-      preload="metadata"
-      aria-label="Activación en el evento"
-      src="14.mp4"
-    ></video
     ><a
       href="15.webp"
       aria-label="Ampliar imagen. Concepto y piezas de la campaña"
@@ -352,15 +337,10 @@
         ><img loading="lazy" src="x11.webp" alt="Gráfica en el arco de fútbol"
       /></a>
     </div>
-    <video
-      playsinline
-      muted
-      loop
-      controls
-      preload="metadata"
-      aria-label="Cierre animado de campaña"
-      src="x12.mp4"
-    ></video>
+    <img
+      src="x12.gif"
+      alt="Cierre animado de campaña"
+    />
     <aside>
       <a class="partyLink" href="contacto.html"
         ><img src="gorro.webp" alt="" />¿Armamos la próxima fiesta? →</a

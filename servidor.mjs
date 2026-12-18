@@ -54,7 +54,7 @@ createServer(async (req, res) => {
       return;
     }
     const f = url.pathname === "/" ? "index.html" : url.pathname.slice(1);
-    if (!/^[a-zA-Z0-9_-]+[.](html|js|css|png|webp|mp4|txt)$/.test(f)) {
+    if (!/^[a-zA-Z0-9_-]+[.](html|js|css|png|webp|gif|mp4|txt)$/.test(f)) {
       res.writeHead(404);
       res.end();
       return;
@@ -72,6 +72,7 @@ createServer(async (req, res) => {
         ".css": "text/css",
         ".png": "image/png",
         ".webp": "image/webp",
+        ".gif": "image/gif",
         ".mp4": "video/mp4",
       }[path.extname(f)] || "text/plain",
     );
