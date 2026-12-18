@@ -8,6 +8,16 @@ No requiere claves de ChatGPT ni dependencias externas instaladas. Vimeo necesit
 Subí esta carpeta completa a un repositorio privado. En un hosting con Node 24 y almacenamiento persistente conectá ese repositorio y usá npm start como comando de inicio. El servidor usa PORT del alojamiento. Activá HTTPS. Configurá DATA_DIR con la ruta del volumen persistente, fuera de public, por ejemplo /data si montaste ahí el disco. Usá una sola instancia. Sin volumen se pueden perder los mensajes al actualizar. La base empieza vacía. Hacé copias de regalos.sqlite con el servidor detenido. No subas la base ni credenciales al repositorio.
 Los comentarios son públicos y no tienen moderación previa. Antes de abrirlos a todo el mundo conviene limitar envíos y prever moderación. Revisen también los enlaces de LinkedIn y los datos de contacto.
 
+## Publicar en Netlify
+El archivo `netlify.toml` publica `public` como sitio estático y usa una función para `/api/regalos`. Los regalos se guardan con Netlify Blobs, que persisten entre despliegues.
+
+1. En Netlify, elegí **Add new project → Import an existing project**.
+2. Conectá el repositorio privado de GitHub.
+3. Dejá los ajustes de build vacíos; `netlify.toml` ya configura la carpeta pública, las funciones y Node 24.
+4. Desplegá la rama `main`.
+
+Netlify Blobs se activa automáticamente desde la función. No hace falta crear variables de entorno ni una base de datos.
+
 ## Editar con Rafa o con otra IA
 Los archivos están en public en la versión completa y en la raíz en la simple.
 - index.html contiene el sobre, la carta, la piñata y la galería.

@@ -66,6 +66,7 @@
     .pair {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: stretch;
     }
     footer {
       background: #112bbb;
@@ -167,15 +168,27 @@
     .trio {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: stretch;
       gap: var(--gap);
       margin-block: var(--gap);
     }
     .trio img {
       height: 100%;
-      object-fit: contain;
+      object-fit: cover;
     }
     .trio a {
       min-width: 0;
+      height: 100%;
+    }
+    .pair > *,
+    .trio > * {
+      min-width: 0;
+      height: 100%;
+    }
+    .pair img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
     dialog img {
       min-width: 0;
