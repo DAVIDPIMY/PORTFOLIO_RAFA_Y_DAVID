@@ -1,5 +1,21 @@
 const $ = (id) => document.getElementById(id);
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const menuButton = document.querySelector(".menu-toggle"),
+  primaryNav = $("primary-nav");
+if (menuButton && primaryNav) {
+  menuButton.onclick = () => {
+    const open = primaryNav.classList.toggle("open");
+    menuButton.setAttribute("aria-expanded", String(open));
+    menuButton.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+  };
+  primaryNav.querySelectorAll("a").forEach((a) => {
+    a.onclick = () => {
+      primaryNav.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.setAttribute("aria-label", "Abrir menú");
+    };
+  });
+}
 function decorate(el, i) {
   if (i % 2) {
     el.className = "plain";
@@ -204,15 +220,15 @@ if ($("home")) {
     timer = setTimeout(() => show("letter"), 520);
   }
   const projects = [
-    ["Now Fully Connected", "VISA", null, null, "#192aa1"],
+    ["Now Fully Connected", "VISA", "Campaña", null, "#192aa1"],
     [
       "Calentá que entrás",
       "Banco Macro × Junior Achievement",
-      null,
+      "Campaña",
       null,
       "#027558",
     ],
-    ["Animate", "HSBC", null, null, "#b42021"],
+    ["Animate", "HSBC", "Campaña", null, "#b42021"],
   ];
   const pages = ["visa.html", "macro.html", "hsbc.html"];
   const covers = ["00.webp", "10.png", "20.webp"];
@@ -226,6 +242,11 @@ if ($("home")) {
     b.className = "card print";
     b.style.setProperty("--bg", p[4]);
     b.setAttribute("aria-label", "Abrir campaña de " + p[1]);
+    const label = document.createElement("span");
+    label.className = "card-label";
+    label.innerHTML =
+      "<small>" + p[2] + "</small><strong>" + p[0] + "</strong>";
+    b.append(label);
     let img = new Image();
     img.alt = "";
     img.referrerPolicy = "no-referrer";

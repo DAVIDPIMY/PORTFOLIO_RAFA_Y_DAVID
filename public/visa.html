@@ -1,9 +1,34 @@
 <!doctype html>
 <html lang="es">
-  <meta charset="utf-8" /><meta
-    name="viewport"
-    content="width=device-width,initial-scale=1"
-  /><title>Now Fully Connected — Rafa y David</title>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Now Fully Connected — Rafa y David</title>
+    <meta
+      name="description"
+      content="Now Fully Connected, campaña de Visa desarrollada por Rafa y David."
+    />
+    <link
+      rel="canonical"
+      href="https://rafa-david-portafolio.netlify.app/visa.html"
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:title" content="Now Fully Connected — Rafa y David" />
+    <meta
+      property="og:description"
+      content="Campaña de Visa desarrollada por Rafa y David."
+    />
+    <meta
+      property="og:url"
+      content="https://rafa-david-portafolio.netlify.app/visa.html"
+    />
+    <meta
+      property="og:image"
+      content="https://rafa-david-portafolio.netlify.app/01.webp"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
   <style>
     * {
       box-sizing: border-box;
@@ -54,6 +79,25 @@
       font: 12px Arial;
       text-transform: uppercase;
       letter-spacing: 0.08em;
+    }
+    .project-info {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 24px 0 32px;
+      text-align: left;
+    }
+    .project-info div {
+      border-top: 1px solid #0002;
+      padding-top: 10px;
+    }
+    .project-info small {
+      display: block;
+      margin-bottom: 4px;
+    }
+    .project-info strong {
+      font-size: 14px;
+      line-height: 1.35;
     }
     img {
       display: block;
@@ -107,6 +151,10 @@
       margin: 40px 0;
     }
     @media (max-width: 650px) {
+      .project-info {
+        grid-template-columns: 1fr;
+        margin: 20px 12px 28px;
+      }
       .pair {
         display: block;
       }
@@ -303,8 +351,13 @@
     ><a href="contacto.html">Contacto</a>
   </header>
   <main>
-    <small>Visa · Shortlist Effie College 2026</small
-    ><a
+    <small>Visa · Shortlist Effie College 2026</small>
+    <section class="project-info" aria-label="Información del proyecto">
+      <div><small>Proyecto</small><strong>Campaña de comunicación</strong></div>
+      <div><small>Rol</small><strong>Dupla creativa</strong></div>
+      <div><small>Entregables</small><strong>Piezas, campaña y videocaso</strong></div>
+    </section>
+    <a
       href="01.webp"
       aria-label="Ampliar imagen. Presentación de Now Fully Connected"
       ><img src="01.webp" alt="Presentación de Now Fully Connected"
@@ -321,12 +374,16 @@
     <img
       src="02.gif"
       alt="Secuencia gráfica de la campaña NFC"
+      loading="lazy"
+      decoding="async"
     />
     <a href="03.webp" aria-label="Ampliar imagen. Afiches en la vía pública"
       ><img src="03.webp" alt="Afiches en la vía pública" /></a
     ><img
       src="04.gif"
       alt="Serie de piezas Visa"
+      loading="lazy"
+      decoding="async"
     />
     <div class="trio">
       <a
@@ -398,6 +455,8 @@
     ><img
       src="x9.gif"
       alt="Cierre animado de campaña"
+      loading="lazy"
+      decoding="async"
     />
     <aside>
       <a class="partyLink" href="contacto.html"
