@@ -829,7 +829,7 @@ body.nosotros:before {
   opacity: 0.115;
 }
 body.contacto:before {
-  background-image: url(fin.webp);
+  background-image: url(contacto.png);
   opacity: 0.25;
 }
 .contacto {
