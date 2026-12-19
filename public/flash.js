@@ -1,7 +1,10 @@
 const $ = (id) => document.getElementById(id);
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 function decorate(el, i) {
-  if (i % 2) return;
+  if (i % 2) {
+    el.className = "plain";
+    return;
+  }
   el.className =
     "foil " + ["red", "star", "curl", "blue", "star", "curl", "star"][i % 7];
 }
@@ -46,20 +49,35 @@ function explode() {
   layer.id = "burst";
   layer.setAttribute("aria-hidden", "true");
   document.body.append(layer);
-  for (let j = 0; j < 175; j++) {
-    let e = document.createElement("i"),
-      a = (2 * Math.PI * j) / 175,
-      r = 0.55 + Math.random() * 0.9;
+  const pairs = 88,
+    radii = Array.from({ length: pairs }, () => 0.55 + Math.random() * 0.9),
+    durations = Array.from(
+      { length: pairs },
+      () => 1050 + Math.random() * 950,
+    ),
+    colors = Array.from(
+      { length: pairs },
+      () => ["#334bd8", "#d32c44", "#c89aff", "#f5b620", "#afbacb"][Math.floor(Math.random() * 5)],
+    );
+  for (let j = 0; j < pairs * 2; j++) {
+    const pair = Math.floor(j / 2),
+      side = j % 2 ? -1 : 1,
+      a = (2 * Math.PI * pair) / pairs + Math.PI / pairs,
+      r = radii[pair];
+    let e = document.createElement("i");
     e.style.cssText =
       "left:" +
       x +
       "px;top:" +
       y +
       "px;--c:" +
-      ["#334bd8", "#d32c44", "#c89aff", "#f5b620", "#afbacb"][j % 5];
-    decorate(e, j);
+      colors[pair];
+    decorate(e, pair);
     layer.append(e);
-    const dx = Math.cos(a) * innerWidth * r,
+    let horizontal = Math.cos(a);
+    if (Math.abs(horizontal) < 0.12)
+      horizontal = horizontal < 0 ? -0.12 : 0.12;
+    const dx = side * horizontal * innerWidth * r,
       dy = Math.sin(a) * innerHeight * r - 160;
     e.animate(
       Array.from({ length: 21 }, (_, n) => {
@@ -78,7 +96,7 @@ function explode() {
           opacity: Math.min(1, (1 - u) * 4),
         };
       }),
-      { duration: 1050 + Math.random() * 950, fill: "both" },
+      { duration: durations[pair], fill: "both" },
     );
   }
   setTimeout(() => layer.remove(), 2100);
