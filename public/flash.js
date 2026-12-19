@@ -8,36 +8,67 @@ function decorate(el, i) {
   el.className =
     "foil " + ["red", "star", "curl", "blue", "star", "curl", "star"][i % 7];
 }
+function decorateRain(el, pair) {
+  const kind = pair % 7;
+  if (!kind) {
+    el.className = "sweet";
+    return;
+  }
+  if (kind % 2) {
+    el.className = "plain";
+    return;
+  }
+  el.className =
+    "foil " + ["red", "star", "curl", "blue", "star", "curl", "star"][kind];
+}
 function rain() {
   const bits = $("bits");
   bits.replaceChildren();
-  for (let i = 0; i < 128; i++) {
-    const b = document.createElement("i");
-    let x = Math.random() * 100;
-    let y = Math.random() * 100;
-    if (innerWidth <= 800 && i % 3)
-      x = i % 2 ? -1 + Math.random() * 3 : 95 + Math.random() * 3;
-    else if (x > 5 && x < 95)
-      y = i % 4 ? 94 + Math.random() * 6 : Math.random() * 6;
-    b.style.cssText =
-      "left:" +
-      x +
-      "%;top:" +
-      y +
-      "%;--c:" +
-      ["#3759e8", "#ba9aed", "#d23347", "#efb41a", "#9975d9", "#9ba5b7"][
-        i % 6
-      ] +
-      ";rotate:" +
-      Math.random() * 360 +
-      "deg";
-    decorate(b, i);
-    bits.append(b);
-    if (!reduced.matches)
-      b.animate([{ translate: "0 -110svh", rotate: "550deg" }, {}], {
-        duration: 900 + Math.random() * 1550,
-        easing: "ease-out",
-      });
+  const pairs = 64,
+    durations = Array.from(
+      { length: pairs },
+      () => 900 + Math.random() * 1550,
+    ),
+    rotations = Array.from({ length: pairs }, () => Math.random() * 360),
+    colors = Array.from(
+      { length: pairs },
+      () =>
+        ["#3759e8", "#ba9aed", "#d23347", "#efb41a", "#9975d9", "#9ba5b7"][
+          Math.floor(Math.random() * 6)
+        ],
+    );
+  for (let pair = 0; pair < pairs; pair++) {
+    let positions, y = Math.random() * 100;
+    if (innerWidth <= 800) {
+      const left = pair % 2 ? -1 + Math.random() * 3 : 95 + Math.random() * 3,
+        right = pair % 2 ? 95 + Math.random() * 3 : -1 + Math.random() * 3;
+      positions = [left, right];
+    } else {
+      const x = Math.random() * 50;
+      positions = [x, 100 - x];
+      if (x > 5)
+        y = pair % 4 ? 94 + Math.random() * 6 : Math.random() * 6;
+    }
+    for (const x of positions) {
+      const b = document.createElement("i");
+      b.style.cssText =
+        "left:" +
+        x +
+        "%;top:" +
+        y +
+        "%;--c:" +
+        colors[pair] +
+        ";rotate:" +
+        rotations[pair] +
+        "deg";
+      decorateRain(b, pair);
+      bits.append(b);
+      if (!reduced.matches)
+        b.animate([{ translate: "0 -110svh", rotate: "550deg" }, {}], {
+          duration: durations[pair],
+          easing: "ease-out",
+        });
+    }
   }
 }
 function explode() {
