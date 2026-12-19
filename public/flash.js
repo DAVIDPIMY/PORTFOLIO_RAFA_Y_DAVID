@@ -37,19 +37,31 @@ function rain() {
           Math.floor(Math.random() * 6)
         ],
     );
+  function position(pair, right) {
+      let x = right ? 55 + Math.random() * 45 : Math.random() * 45,
+      y = Math.random() * 100;
+    if (x > 5 && x < 95)
+      y = pair % 4 ? 94 + Math.random() * 6 : Math.random() * 6;
+    return { x, y };
+  }
   for (let pair = 0; pair < pairs; pair++) {
-    let positions, y = Math.random() * 100;
-    if (innerWidth <= 800) {
-      const left = pair % 2 ? -1 + Math.random() * 3 : 95 + Math.random() * 3,
-        right = pair % 2 ? 95 + Math.random() * 3 : -1 + Math.random() * 3;
-      positions = [left, right];
+    let positions;
+    if (innerWidth <= 800 && pair % 3) {
+      const left = -1 + Math.random() * 3,
+        right = 95 + Math.random() * 3;
+      positions = pair % 2
+        ? [
+            { x: left, y: Math.random() * 100 },
+            { x: right, y: Math.random() * 100 },
+          ]
+        : [
+            { x: right, y: Math.random() * 100 },
+            { x: left, y: Math.random() * 100 },
+          ];
     } else {
-      const x = Math.random() * 50;
-      positions = [x, 100 - x];
-      if (x > 5)
-        y = pair % 4 ? 94 + Math.random() * 6 : Math.random() * 6;
+      positions = [position(pair, false), position(pair, true)];
     }
-    for (const x of positions) {
+    for (const { x, y } of positions) {
       const b = document.createElement("i");
       b.style.cssText =
         "left:" +
