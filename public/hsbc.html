@@ -12,6 +12,7 @@
       margin: 0;
       background: #fff;
       color: #ac151e;
+      --campaign: #ac151e;
       font:
         16px Arial,
         sans-serif;
@@ -69,12 +70,9 @@
       align-items: stretch;
     }
     footer {
-      background: #ac151e;
+      background: var(--campaign);
       color: white;
       flex-wrap: wrap;
-    }
-    footer a:last-child {
-      font: italic clamp(25px, 4vw, 60px) Georgia;
     }
     dialog {
       padding: 0;
@@ -235,8 +233,13 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 36px 12px 20px;
-      gap: 8px;
+      padding: clamp(30px, 5vw, 52px) 20px;
+      gap: 10px;
+      background:
+        radial-gradient(circle at 14% 28%, #fff3 0 2px, transparent 3px)
+          0 0 / 26px 26px,
+        var(--campaign);
+      color: #fff;
     }
     aside a {
       display: inline-flex;
@@ -247,13 +250,17 @@
       text-underline-offset: 4px;
     }
     .partyLink {
-      background: #a51027;
-      color: #fff9ec;
-      padding: 7px 22px 7px 14px;
+      background: #fff9ec;
+      color: var(--campaign);
+      padding: 10px 24px 10px 16px;
       border-radius: 40px;
       gap: 10px;
       text-decoration: none;
-      font: bold 16px Arial;
+      font: 700 15px/1.2 Arial;
+      box-shadow: 0 8px 24px #0003;
+      transition:
+        transform 0.25s,
+        box-shadow 0.25s;
     }
     .partyLink img {
       width: 27px;
@@ -262,7 +269,11 @@
       rotate: -12deg;
       transition: rotate 0.25s;
     }
-    .partyLink:hover img {
+    .partyLink:is(:hover, :focus-visible) {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px #0004;
+    }
+    .partyLink:is(:hover, :focus-visible) img {
       rotate: 14deg;
     }
     header a {
@@ -273,8 +284,20 @@
     header {
       padding-block: 8px;
     }
+    footer a {
+      min-height: 44px;
+      font-size: 13px;
+    }
     footer a:last-child {
-      font-size: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font: 700 15px/1.2 Arial;
+    }
+    footer small {
+      font: 700 10px/1.2 Arial;
+      letter-spacing: 0.11em;
+      opacity: 0.72;
     }
     @media (max-width: 480px) {
       header {
@@ -288,11 +311,22 @@
         font-size: 14px;
       }
       footer {
-        justify-content: center;
-        gap: 15px;
-        font-size: 14px;
+        display: grid;
+        grid-template-columns: 1fr;
+        align-items: center;
+        gap: 2px;
+        padding: 10px 16px 14px;
+        font-size: 13px;
+      }
+      footer a {
+        justify-content: flex-start;
+      }
+      footer a:last-child {
+        justify-content: flex-end;
+        font-size: 13px;
       }
       footer small {
+        display: inline;
         font-size: 10px;
       }
     }
