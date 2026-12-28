@@ -325,10 +325,10 @@
       }
       footer {
         display: grid;
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         align-items: center;
-        gap: 2px;
-        padding: 10px 16px 14px;
+        gap: 8px;
+        padding: 10px 16px;
         font-size: 11px;
       }
       footer a {
@@ -337,6 +337,7 @@
       }
       footer a:last-child {
         justify-content: flex-end;
+        text-align: right;
         gap: 6px;
         font-size: 11px;
       }
